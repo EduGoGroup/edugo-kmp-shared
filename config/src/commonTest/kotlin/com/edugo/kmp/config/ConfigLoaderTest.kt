@@ -3,7 +3,6 @@ package com.edugo.kmp.config
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import kotlin.test.assertNotEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
@@ -57,7 +56,7 @@ class ConfigLoaderTest {
     }
 
     @Test
-    fun load_demo_config_points_to_demo_apis_and_shares_identity_core_with_staging() {
+    fun load_demo_config_points_to_staging_apis_without_test_user_selector() {
         val demo = ConfigLoader.load(Environment.DEMO)
         val staging = ConfigLoader.load(Environment.STAGING)
 
@@ -65,6 +64,7 @@ class ConfigLoaderTest {
         assertFalse(demo.behavior.testUserSelectorEnabled)
         assertFalse(demo.behavior.mockMode)
 
+        // AR-02.5: DEMO presenta contra uat (las APIs de STAGING); los `*-demo` son del cliente nuevo.
         val demoApis = listOf(
             demo.api.identityBaseUrl to staging.api.identityBaseUrl,
             demo.api.academicBaseUrl to staging.api.academicBaseUrl,
@@ -72,8 +72,8 @@ class ConfigLoaderTest {
             demo.api.platformBaseUrl to staging.api.platformBaseUrl,
         )
         demoApis.forEach { (demoUrl, stagingUrl) ->
-            assertTrue("-demo" in demoUrl, "La URL de demo debe contener -demo: $demoUrl")
-            assertNotEquals(stagingUrl, demoUrl)
+            assertEquals(stagingUrl, demoUrl)
+            assertFalse("-demo" in demoUrl, "DEMO ya no debe llamar a un servicio -demo: $demoUrl")
         }
 
         assertEquals(staging.api.identityCoreBaseUrl, demo.api.identityCoreBaseUrl)

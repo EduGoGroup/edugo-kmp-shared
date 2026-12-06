@@ -31,9 +31,10 @@ enum class Environment {
     STAGING,
 
     /**
-     * Ambiente de demo para presentaciones (ADR 0046).
-     * Apunta a las APIs `*-demo` de Cloud Run, que corren la imagen de staging contra una base propia;
-     * comparte identity-core con staging y apaga el selector de usuarios de prueba.
+     * Ambiente de demo para presentaciones (ADR 0046, enmendado por la AR-02.5).
+     * Apunta a las mismas APIs de Cloud Run que STAGING (uat), que sirven el mundo demo; los servicios
+     * `*-demo` quedan para el cliente nuevo. Lo que lo distingue de STAGING es que apaga el selector de
+     * usuarios de prueba y no declara mensajería.
      */
     DEMO,
 
